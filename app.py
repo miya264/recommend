@@ -87,7 +87,8 @@ st.markdown(f"**タイトル（英語）**：{selected.title}")
 st.markdown(f"**ジャンル（日本語）**：{genres_to_ja(selected.genres)}")
 st.markdown("**概要（生成）**")
 st.write(overview_ja)
-st.caption("※ この概要はジャンル情報をもとに生成AIが作成したものです（事実保証なし）。")
+st.caption("※ タイトルは生成AIが訳したものです。間違っている可能性があります。")
+st.caption("※ この概要はジャンル情報をもとに生成AIが作成したものです。")
 
 # --------------------
 # レコメンド
@@ -125,6 +126,7 @@ if "rec_df" in st.session_state:
         rec_df[["title_ja", "genres_ja", "similarity"]],
         use_container_width=True
     )
+    st.caption("※ タイトルは生成AIが訳したものです。間違っている可能性があります。")
 
     st.divider()
 
@@ -159,7 +161,7 @@ if "rec_df" in st.session_state:
     st.markdown(f"**ジャンル**：{selected_genres_ja}")
     st.markdown("**概要（生成）**")
     st.write(overview)
-    st.caption("※ 概要はジャンル情報等をもとに生成AIが作成したものです（事実保証なし）。")
+    st.caption("※ 概要はジャンル情報等をもとに生成AIが作成したものです。")
 
 
 
