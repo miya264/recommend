@@ -10,13 +10,13 @@ from JP_movies import ja_to_en_title, generate_overview_ja, translate_titles_to_
 # 初期設定
 # --------------------
 st.set_page_config(page_title="映画検索", layout="wide")
-st.title("🎬映画検索アプリ")
+st.title("映画検索アプリ")
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "ml-1m"
 
 # --------------------
-# データ準備（キャッシュ）
+# データ準備
 # --------------------
 @st.cache_data(show_spinner=True)
 def prepare():
@@ -27,7 +27,7 @@ def prepare():
 movies_df, rating_matrix_df, similarity_df = prepare()
 
 # --------------------
-# MovieLens検索用関数
+# 映画検索用関数
 # --------------------
 def extract_year(title: str):
     m = re.search(r"\((\d{4})\)", title)
@@ -47,7 +47,7 @@ def search_movielens(movies_df, query_en, year=None, limit=30):
     return candidates.head(limit)
 
 # --------------------
-# UI：日本語検索
+# 日本語検索
 # --------------------
 query_ja = st.text_input("映画タイトルを日本語で入力してください", placeholder="例：トイ・ストーリー")
 top_k = st.slider("おすすめ件数", 3, 20, 10)
@@ -60,12 +60,12 @@ with st.spinner("日本語タイトルを英語に変換中..."):
     query_en = conv["query_en"]
     year = conv["year"]
 
-st.write("🔎 検索用英語タイトル：", query_en)
+st.write("検索用英語タイトル：", query_en)
 
 candidates = search_movielens(movies_df, query_en, year)
 
 if candidates.empty:
-    st.error("MovieLens内に該当作品が見つかりませんでした")
+    st.error("映画リスト内に該当作品が見つかりませんでした")
     st.stop()
 
 selected = st.selectbox(
@@ -77,12 +77,12 @@ selected = st.selectbox(
 base_movie_id = int(selected.movie_id)
 
 # --------------------
-# GPT概要生成（日本語）
+# GPT概要生成
 # --------------------
 with st.spinner("映画概要を生成中..."):
     overview_ja = generate_overview_ja(title_en=selected.title, genres=selected.genres)
 
-st.subheader("🎥 選択した映画")
+st.subheader("選択した映画")
 st.markdown(f"**タイトル（英語）**：{selected.title}")
 st.markdown(f"**ジャンル（日本語）**：{genres_to_ja(selected.genres)}")
 st.markdown("**概要（生成）**")
@@ -121,7 +121,7 @@ if st.button("この映画に似た作品を探す"):
 if "rec_df" in st.session_state:
     rec_df = st.session_state["rec_df"]
 
-    st.subheader("🎯 おすすめ映画（日本語）")
+    st.subheader("おすすめ映画（日本語）")
     st.dataframe(
         rec_df[["title_ja", "genres_ja", "similarity"]],
         use_container_width=True
@@ -133,7 +133,7 @@ if "rec_df" in st.session_state:
     # --------------------
     # 「クリック」代替：選択UI
     # --------------------
-    st.subheader("📌 気になる作品を選ぶと概要が表示されます")
+    st.subheader("気になる作品を選ぶと概要が表示されます")
 
     # 表示用の選択肢（日本語タイトル）
     options = list(rec_df["title_ja"].values)
@@ -157,7 +157,7 @@ if "rec_df" in st.session_state:
     with st.spinner("概要を生成中..."):
         overview = cached_overview(selected_title_en, selected_genres_en)
 
-    st.markdown(f"### 🎬 {selected_title_ja}")
+    st.markdown(f"### {selected_title_ja}")
     st.markdown(f"**ジャンル**：{selected_genres_ja}")
     st.markdown("**概要（生成）**")
     st.write(overview)

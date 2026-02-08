@@ -108,7 +108,7 @@ def translate_titles_to_ja(titles_en: List[str]) -> Dict[str, str]:
 
     NOTE:
     - MovieLensのタイトルは厳密な公式邦題とは限らない
-    - 生成/翻訳なので誤差あり（PoC用途OK）
+    - 生成/翻訳なので誤差あり
     """
     # 重複除去しつつ順序維持
     seen = set()
